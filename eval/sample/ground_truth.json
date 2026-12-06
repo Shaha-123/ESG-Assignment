@@ -1,0 +1,135 @@
+{
+ "questionnaire": "questionnaire.xlsx",
+ "period": "FY2023-24",
+ "facts": [
+  {
+   "metric_id": "energy_electricity",
+   "year": "FY2024",
+   "facility": "Pune Plant",
+   "canonical_value": 1250000
+  },
+  {
+   "metric_id": "energy_electricity",
+   "year": "FY2024",
+   "facility": "Chennai Plant",
+   "canonical_value": 850000
+  },
+  {
+   "metric_id": "energy_electricity",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 2100000
+  },
+  {
+   "metric_id": "fuel_diesel",
+   "year": "FY2024",
+   "facility": "Pune Plant",
+   "canonical_value": 42000
+  },
+  {
+   "metric_id": "fuel_diesel",
+   "year": "FY2023",
+   "facility": "Pune Plant",
+   "canonical_value": 39900
+  },
+  {
+   "metric_id": "water_withdrawal",
+   "year": "FY2024",
+   "facility": "Chennai Plant",
+   "canonical_value": 4100
+  },
+  {
+   "metric_id": "employees_total",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 1320
+  },
+  {
+   "metric_id": "employees_total",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 1250
+  },
+  {
+   "metric_id": "employees_female",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 410
+  },
+  {
+   "metric_id": "scope1_reported",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 193
+  },
+  {
+   "metric_id": "revenue",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 540
+  },
+  {
+   "metric_id": "waste_hazardous",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 12
+  },
+  {
+   "metric_id": "board_independent_pct",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 50
+  }
+ ],
+ "answers": {
+  "Q1": {
+   "status": "answered",
+   "value": 2100000
+  },
+  "Q2": {
+   "status": "answered",
+   "value": 72000
+  },
+  "Q3": {
+   "status": "answered",
+   "value": 193
+  },
+  "Q4": {
+   "status": "calculated",
+   "value": 1491.0
+  },
+  "Q5": {
+   "status": "conflict"
+  },
+  "Q6": {
+   "status": "answered",
+   "value": 410
+  },
+  "Q7": {
+   "status": "answered",
+   "value": 9500
+  },
+  "Q8": {
+   "status": "answered",
+   "value": 12
+  },
+  "Q9": {
+   "status": "qualitative_review"
+  },
+  "Q10": {
+   "status": "missing_disclosure"
+  },
+  "Q11": {
+   "status": "conflict"
+  },
+  "Q12": {
+   "status": "answered",
+   "value": 540
+  },
+  "Q13": {
+   "status": "answered",
+   "value": 50
+  }
+ },
+ "notes": "Q7 expected 9,500 kL = 5,400+4,100 aggregated from facilities; Q11 water consumption: PDF total 9,000 kL (estimated) vs facilities sum 5,500 kL -> conflict."
+}

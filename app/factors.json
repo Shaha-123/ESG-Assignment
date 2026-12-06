@@ -1,0 +1,12 @@
+{
+ "version": "2026.1-PLACEHOLDER",
+ "note": "Values below are PLACEHOLDERS flagged verified=false. Replace with the factor set your framework requires (e.g. India CEA CO2 Baseline Database for grid electricity, DEFRA/IPCC for fuels) and set verified=true. Every calculation surfaces this flag.",
+ "factors": [
+  {"id":"EF_DIESEL","metric":"fuel_diesel","scope":"1","value":2.68,"unit":"kgCO2e/L","per":"L",
+   "source":"IPCC 2006 default CO2 factor x typical NCV (approx., CO2-only)","year":2006,"verified":false},
+  {"id":"EF_NATGAS","metric":"fuel_natural_gas","scope":"1","value":2.0,"unit":"kgCO2e/m3","per":"m3",
+   "source":"Approximate natural-gas factor (placeholder; use DEFRA/IPCC)","year":2023,"verified":false},
+  {"id":"EF_GRID_IN","metric":"energy_electricity","scope":"2","value":0.71,"unit":"kgCO2e/kWh","per":"kWh",
+   "source":"Placeholder for India grid average; replace with latest CEA CO2 Baseline Database","year":2023,"verified":false}
+ ]
+}

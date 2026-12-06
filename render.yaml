@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: esg-intelligence
+    runtime: docker
+    plan: starter
+    disk: {name: esg-data, mountPath: /srv/data, sizeGB: 2}
+    envVars:
+      - {key: ESG_DB, value: /srv/data/esg.db}
+      - {key: ANTHROPIC_API_KEY, sync: false}

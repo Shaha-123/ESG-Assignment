@@ -1,0 +1,201 @@
+{
+ "questionnaire": "questionnaire.xlsx",
+ "period": "FY2023-24",
+ "facts": [
+  {
+   "metric_id": "energy_renewable_electricity",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 134931399.6834
+  },
+  {
+   "metric_id": "energy_renewable_electricity",
+   "year": "FY2023",
+   "facility": null,
+   "canonical_value": 99901119.1032
+  },
+  {
+   "metric_id": "energy_nonrenewable_electricity",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 86931118.0656
+  },
+  {
+   "metric_id": "energy_nonrenewable_electricity",
+   "year": "FY2023",
+   "facility": null,
+   "canonical_value": 97913896.722
+  },
+  {
+   "metric_id": "water_withdrawal",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 2261619
+  },
+  {
+   "metric_id": "water_withdrawal",
+   "year": "FY2023",
+   "facility": null,
+   "canonical_value": 2274679
+  },
+  {
+   "metric_id": "water_consumption",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 2261619
+  },
+  {
+   "metric_id": "water_consumption",
+   "year": "FY2023",
+   "facility": null,
+   "canonical_value": 2274679
+  },
+  {
+   "metric_id": "scope1_reported",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 7150
+  },
+  {
+   "metric_id": "scope1_reported",
+   "year": "FY2023",
+   "facility": null,
+   "canonical_value": 8593
+  },
+  {
+   "metric_id": "scope2_reported",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 55881
+  },
+  {
+   "metric_id": "scope2_reported",
+   "year": "FY2023",
+   "facility": null,
+   "canonical_value": 62352
+  },
+  {
+   "metric_id": "scope3_reported",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 180737
+  },
+  {
+   "metric_id": "scope3_reported",
+   "year": "FY2023",
+   "facility": null,
+   "canonical_value": 183976
+  },
+  {
+   "metric_id": "employees_total",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 340687
+  },
+  {
+   "metric_id": "employees_total",
+   "year": "FY2023",
+   "facility": null,
+   "canonical_value": 368125
+  },
+  {
+   "metric_id": "employees_female",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 129212
+  },
+  {
+   "metric_id": "ltifr",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 0.127
+  },
+  {
+   "metric_id": "ltifr",
+   "year": "FY2023",
+   "facility": null,
+   "canonical_value": 0.376
+  },
+  {
+   "metric_id": "fatalities",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 0
+  },
+  {
+   "metric_id": "fatalities",
+   "year": "FY2023",
+   "facility": null,
+   "canonical_value": 0
+  },
+  {
+   "metric_id": "waste_total",
+   "year": "FY2024",
+   "facility": null,
+   "canonical_value": 49583.58
+  },
+  {
+   "metric_id": "waste_total",
+   "year": "FY2023",
+   "facility": null,
+   "canonical_value": 21059.77
+  }
+ ],
+ "answers": {
+  "Q1": {
+   "status": "calculated",
+   "value": 221862517.75
+  },
+  "Q2": {
+   "status": "missing_disclosure"
+  },
+  "Q3": {
+   "status": "answered",
+   "value": 7150
+  },
+  "Q4": {
+   "status": "answered",
+   "value": 55881
+  },
+  "Q5": {
+   "status": "answered",
+   "value": 340687
+  },
+  "Q6": {
+   "status": "answered",
+   "value": 129212
+  },
+  "Q7": {
+   "status": "conflict"
+  },
+  "Q8": {
+   "status": "missing_disclosure"
+  },
+  "Q9": {
+   "status": "qualitative_review"
+  },
+  "Q10": {
+   "status": "answered",
+   "value": 0.127
+  },
+  "Q11": {
+   "status": "answered",
+   "value": 2261619
+  },
+  "Q12": {
+   "status": "missing_disclosure"
+  },
+  "Q13": {
+   "status": "missing_disclosure"
+  }
+ },
+ "source": "Infosys Integrated Annual Report 2023-24, Business Responsibility and Sustainability Report, pp.159-193 (labelled by hand from the PDF text, not from platform output)",
+ "notes": {
+  "Q1": "Report gives electricity only split by source (A renewable + D non-renewable); total is derivable, so 'calculated'.",
+  "Q7": "Two different withdrawal totals appear in the report (22,61,619 kl on the main table, 19,59,826 kl on a later table), so a human must choose.",
+  "Q8": "Only 'Other hazardous waste' (98.68 t) is stated, not a total hazardous waste figure.",
+  "Q12": "Turnover shown (1,24,014 crore) is marked * = fiscal 2023, so FY2024 revenue is not in this report.",
+  "Q6": "Female count is a column in the employee table (1,29,212); row/column table semantics are a known extractor limit.",
+  "Q13": "BRSR shows women directors (2 of 9), not independent directors."
+ }
+}

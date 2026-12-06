@@ -1,0 +1,31 @@
+{
+ "BRSR": {"name":"SEBI BRSR","requirements":[
+  {"id":"BRSR-E-1","title":"Total electricity consumption","metric":"energy_electricity","topic":"energy","always_material":true},
+  {"id":"BRSR-E-3","title":"Water withdrawal","metric":"water_withdrawal","topic":"water"},
+  {"id":"BRSR-E-4","title":"Water consumption","metric":"water_consumption","topic":"water"},
+  {"id":"BRSR-E-6","title":"Scope 1 emissions","metric":"scope1_reported","topic":"emissions","always_material":true},
+  {"id":"BRSR-E-7","title":"Scope 2 emissions","metric":"scope2_reported","topic":"emissions","always_material":true},
+  {"id":"BRSR-E-9","title":"Total waste generated","metric":"waste_total","topic":"waste"},
+  {"id":"BRSR-S-1","title":"Total employees","metric":"employees_total","topic":"workforce","always_material":true},
+  {"id":"BRSR-S-2","title":"Female employees","metric":"employees_female","topic":"diversity","always_material":true},
+  {"id":"BRSR-S-7","title":"LTIFR","metric":"ltifr","topic":"safety"},
+  {"id":"BRSR-S-8","title":"Fatalities","metric":"fatalities","topic":"safety","always_material":true},
+  {"id":"BRSR-G-1","title":"Independent directors","metric":"board_independent_pct","topic":"governance","always_material":true}
+ ]},
+ "GRI": {"name":"GRI Standards","requirements":[
+  {"id":"GRI-302-1","title":"Energy consumption within the organization","metric":"energy_electricity","topic":"energy"},
+  {"id":"GRI-303-3","title":"Water withdrawal","metric":"water_withdrawal","topic":"water"},
+  {"id":"GRI-305-1","title":"Direct (Scope 1) GHG emissions","metric":"scope1_reported","topic":"emissions"},
+  {"id":"GRI-305-2","title":"Energy indirect (Scope 2) GHG emissions","metric":"scope2_reported","topic":"emissions"},
+  {"id":"GRI-305-3","title":"Other indirect (Scope 3) GHG emissions","metric":"scope3_reported","topic":"emissions"},
+  {"id":"GRI-306-3","title":"Waste generated","metric":"waste_total","topic":"waste"},
+  {"id":"GRI-405-1","title":"Diversity of governance bodies and employees","metric":"employees_female","topic":"diversity"},
+  {"id":"GRI-403-9","title":"Work-related injuries","metric":"ltifr","topic":"safety"}
+ ]},
+ "constraints": [
+  {"id":"C-1","title":"Water consumption must not exceed water withdrawal","a":"water_consumption","op":"<=","b":"water_withdrawal"},
+  {"id":"C-2","title":"Female employees must not exceed total employees","a":"employees_female","op":"<=","b":"employees_total"},
+  {"id":"C-3","title":"Hazardous waste must not exceed total waste","a":"waste_hazardous","op":"<=","b":"waste_total"},
+  {"id":"C-4","title":"Independent directors share must be within 0-100%","a":"board_independent_pct","op":"range","lo":0,"hi":100}
+ ]
+}

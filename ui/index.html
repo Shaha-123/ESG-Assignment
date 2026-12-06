@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidence Desk · ESG Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#e9eeec;--panel:#f7f9f8;--ink:#17262b;--mute:#5d7077;--line:#c6d1ce;--ok:#1e7b5a;--warn:#a96a10;--bad:#b2382a;--info:#2c5d8a;--bar:#7aa595}
+@media(prefers-color-scheme:dark){:root{--paper:#11191c;--panel:#192327;--ink:#e3ece9;--mute:#8da0a6;--line:#2b3a3f;--ok:#4cc29a;--warn:#e0a24a;--bad:#ef7a69;--info:#6ea8dc;--bar:#3d6b5b}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif;display:grid;grid-template-columns:200px 1fr;min-height:100vh}
+nav{border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px}
+nav h1{font:600 22px/1.1 Newsreader,Georgia,serif;margin:0 0 18px}nav h1 small{display:block;font:400 12px "Instrument Sans";color:var(--mute);margin-top:4px}
+nav a{padding:7px 10px;border-radius:6px;cursor:pointer;color:var(--ink)}nav a.on{background:var(--ink);color:var(--paper)}nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+main{padding:22px 28px 60px;max-width:1180px}h2{font:600 26px Newsreader,Georgia,serif;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 18px}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--mute);font-size:13px}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px}button{cursor:pointer;background:var(--ink);color:var(--paper);border-color:var(--ink)}button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.stamp{display:inline-block;border:2px solid;border-radius:4px;padding:0 7px;font-weight:600;font-size:12px;transform:rotate(-2deg);white-space:nowrap}
+.s-answered,.s-done,.s-disclosed,.s-pass,.s-approved,.s-answered_resolved,.s-resolved{color:var(--ok)}.s-calculated,.s-calculated_only,.s-qualitative_review,.s-running,.s-retrying,.s-pending,.s-open{color:var(--warn)}.s-conflict,.s-failed,.s-missing_disclosure,.s-non_compliant,.s-disclosed_conflicted,.s-rejected{color:var(--bad)}.s-not_material,.s-not_applicable,.s-skipped,.s-queued{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.kpi b{font:600 24px Newsreader,serif;display:block}.kpi span{color:var(--mute);font-size:13px}
+.tl{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 49px,var(--line) 49px 50px);margin:3px 0}.tl i{position:absolute;top:3px;height:16px;border-radius:3px;background:var(--bar)}.tl i.failed{background:var(--bad)}.tl i.retrying{background:var(--warn)}
+.mono{font:12px ui-monospace,Menlo,monospace;color:var(--mute);word-break:break-word}details summary{cursor:pointer;color:var(--info)}.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.empty{color:var(--mute);padding:26px;text-align:center;border:1px dashed var(--line);border-radius:8px}
+@media(max-width:760px){body{grid-template-columns:1fr}nav{position:static;height:auto;flex-direction:row;flex-wrap:wrap;border:0}main{padding:16px}}
+</style></head><body>
+<nav><h1>Evidence Desk<small>Every number needs a passport</small></h1>
+<a data-v="run">New workflow</a><a data-v="wf">Workflow monitor</a><a data-v="ans">Questionnaire</a><a data-v="con">Conflicts</a><a data-v="calc">Calculations</a><a data-v="comp">Compliance</a><a data-v="aud">Audit trail</a><a data-v="agents">Agent registry</a></nav>
+<main><div class="bar"><label>Workflow <select id="wsel"></select></label><span id="wstat"></span></div><div id="view"></div></main>
+<script>
+const $=s=>document.querySelector(s),api=(p,o)=>fetch('/api'+p,o).then(r=>r.ok?r.json():r.json().then(e=>Promise.reject(e.detail||r.statusText)));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st=s=>`<span class="stamp s-${s}">${esc(String(s).replaceAll('_',' '))}</span>`;
+let V='run',W=null,timer=null;
+async function loadList(){const l=await api('/workflows');const s=$('#wsel');s.innerHTML=l.map(w=>`<option value="${w.id}" ${w.id==W?'selected':''}>#${w.id} ${esc(w.name)} — ${w.status}</option>`).join('')||'<option>none yet</option>';if(!W&&l.length)W=l[0].id;s.value=W}
+$('#wsel').onchange=e=>{W=+e.target.value;render()};
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{V=a.dataset.v;render()});
+async function render(){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==V));await loadList();
+ const f=VIEWS[V];if(!W&&V!=='run'&&V!=='agents'){$('#view').innerHTML='<div class="empty">Start a workflow first.</div>';return}
+ $('#view').innerHTML=await f();if(W){const w=await api('/workflows/'+W);$('#wstat').innerHTML=st(w.workflow.status)}}
+const VIEWS={
+async run(){return `<h2>New workflow</h2><p class="sub">Upload a questionnaire and evidence files. The planner decides which agents are needed.</p>
+<div class="card"><div class="bar"><label>Questionnaire (xlsx/csv) <input type="file" id="fq"></label><label>Evidence (pdf/xlsx/docx/txt) <input type="file" id="fe" multiple></label></div>
+<div class="bar"><input id="co" placeholder="Company"><input id="pe" placeholder="Period e.g. FY2023-24"><input id="mt" placeholder="Material topics (comma, optional)"></div>
+<div class="bar"><label><input type="checkbox" id="fbrsr" checked> BRSR</label><label><input type="checkbox" id="fgri" checked> GRI</label><label><input type="checkbox" id="web"> Web research</label><input id="urls" placeholder="Seed URLs (comma)" style="min-width:260px"></div>
+<div class="bar"><label>Chaos test <select id="ch"><option value="">none</option><option value="rag:2">rag fails twice (auto-retry recovers)</option><option value="calculation:99">calculation fails (workflow stops, then Resume)</option></select></label><button onclick="start()">Start workflow</button><span id="msg" class="mono"></span></div></div>`},
+async wf(){const d=await api('/workflows/'+W),t=d.tasks,t0=Math.min(...t.filter(x=>x.t0).map(x=>x.t0)),t1=Math.max(...t.map(x=>x.t1||Date.now()/1e3)),span=Math.max(t1-t0,.01);
+ return `<h2>Workflow monitor</h2><p class="sub">${esc(d.workflow.name)} · created ${d.workflow.created_at}</p>
+ ${d.workflow.status=='failed'?`<div class="card" style="border-color:var(--bad)"><b>Stopped:</b> ${esc(d.workflow.error)}<br><button onclick="resume()" style="margin-top:8px">Resume (skips finished agents)</button></div>`:''}
+ <div class="grid"><div class="card kpi"><b>${d.totals.retries}</b><span>retries</span></div><div class="card kpi"><b>${d.totals.errors}</b><span>errors logged</span></div><div class="card kpi"><b>${d.totals.tokens_in+d.totals.tokens_out}</b><span>LLM tokens</span></div><div class="card kpi"><b>$${d.totals.cost_usd}</b><span>LLM cost</span></div></div>
+ <div class="card"><b>Execution timeline</b>${t.map(x=>`<div style="display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center"><span>${x.agent}</span><div class="tl">${x.t0?`<i class="${x.status}" style="left:${(x.t0-t0)/span*100}%;width:${Math.max(((x.t1||t1)-x.t0)/span*100,1)}%"></i>`:''}</div></div>`).join('')}</div>
+ <div class="card"><table><tr><th>Agent</th><th>Status</th><th>Tries</th><th>Latency</th><th>Tools</th><th>Detail</th></tr>${t.map(x=>`<tr><td>${x.agent}${x.optional?' <span class="mono">(optional)</span>':''}<div class="mono">${esc(x.reason)}</div></td><td>${st(x.status)}</td><td>${x.attempt}</td><td>${x.latency_ms??''} ms</td><td>${x.tool_calls}</td><td>${x.error?`<div class="mono" style="color:var(--bad)">${esc(x.error)}</div>`:''}<details><summary>output</summary><div class="mono">${esc(x.output_json)}</div></details></td></tr>`).join('')}</table></div>
+ ${d.workflow.result?`<div class="card"><b>Scorecard</b><div class="mono">${esc(JSON.stringify(d.workflow.result.scorecard))}</div><p><a href="/api/workflows/${W}/export">Download filled questionnaire</a> · <a href="/api/workflows/${W}/report">Audit report (markdown)</a></p></div>`:''}`},
+async ans(){const a=await api(`/workflows/${W}/answers`);if(!a.length)return '<div class="empty">No answers yet.</div>';
+ return `<h2>Auto-filled questionnaire</h2><p class="sub">Every filled answer carries its sources. Nothing is guessed: gaps stay gaps.</p><div class="card"><table><tr><th>Ref</th><th>Question</th><th>Answer</th><th>Status</th><th>Review</th></tr>${a.map(x=>{const ev=JSON.parse(x.evidence_json||'[]');
+ return `<tr><td>${esc(x.qid)}</td><td>${esc(x.question)}<div class="mono">${esc(x.metric_id||'no metric match')} · ${esc(x.map_note||'')} ${x.year?'· '+esc(x.year):''}</div></td><td><b>${esc(x.answer||'—')}</b><div class="mono">conf ${x.confidence??''}</div>
+ <details><summary>evidence & derivation</summary><div class="mono">${esc(x.rationale)}</div>${ev.map(e=>`<div class="mono">▸ ${esc(e.doc)} @ ${esc(e.ref)} [${esc(e.doc_kind)}]${e.duplicate_of_earlier?' (duplicate)':''}: ${esc(e.text)}</div>`).join('')}</details></td><td>${st(x.status)}</td>
+ <td>${x.review_status=='pending'?`<button class="ghost" onclick="rev(${x.id},'approve')">Approve</button> <button class="ghost" onclick="rev(${x.id},'reject')">Reject</button>`:st(x.review_status)}</td></tr>`}).join('')}</table></div>`},
+async con(){const c=await api(`/workflows/${W}/conflicts`);if(!c.length)return '<h2>Conflicts</h2><div class="empty">No conflicts detected.</div>';
+ return `<h2>Conflicts</h2><p class="sub">The platform never picks a value silently. Resolve with a justification; it is written to the audit trail.</p>${c.map(x=>{const v=JSON.parse(x.values_json);return `<div class="card"><b>${esc(x.metric_id)}</b> · ${esc(x.year||'')} · ${esc(x.scope)} ${st(x.status)} <span class="mono">differs by: ${esc(JSON.parse(x.dimensions).join(', '))}</span>
+ <div class="vals" style="margin-top:10px">${v.map((o,i)=>`<div class="card" style="margin:0"><b>${esc(o.reported||o.label+' '+Number(o.canonical).toLocaleString())}</b><div class="mono">${o.basis?esc(o.basis)+' · ':''}${esc(o.boundary||'boundary n/a')} · ${o.independent_evidence??''} independent source(s)</div>${(o.sources||[]).map(s=>`<div class="mono">▸ ${esc(s.doc)} @ ${esc(s.ref)}</div>`).join('')}${x.status=='open'&&x.scope!='calculated_vs_reported'?`<button class="ghost" style="margin-top:6px" onclick="resolveC(${x.id},${i})">Use this value</button>`:''}</div>`).join('')}</div>
+ <p class="mono">${esc(x.request)}</p>${x.status=='open'&&x.scope!='calculated_vs_reported'?`<input id="n${x.id}" placeholder="Justification (required)" style="width:100%">`:''}${x.resolution_json?`<div class="mono">Resolution: ${esc(x.resolution_json)}</div>`:''}</div>`}).join('')}`},
+async calc(){const c=await api(`/workflows/${W}/calculations`);if(!c.length)return '<h2>Calculations</h2><div class="empty">No activity data found to calculate from.</div>';
+ return `<h2>Calculations</h2><p class="sub">Deterministic. Formula, inputs and emission factor are stored with every result.</p><div class="card"><table><tr><th>Calculation</th><th>Period</th><th>Result</th><th>Formula</th></tr>${c.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.year)}</td><td><b>${(+x.result).toLocaleString(undefined,{maximumFractionDigits:3})}</b> ${esc(x.unit)}</td><td class="mono">${esc(x.formula)}${x.warnings?`<div style="color:var(--warn)">⚠ ${esc(x.warnings)}</div>`:''}</td></tr>`).join('')}</table></div>`},
+async comp(){const f=await api(`/workflows/${W}/findings`);return `<h2>Compliance</h2><p class="sub">A missing disclosure is a data gap. Non-compliance is a violated rule, found only where data exists.</p><div class="card"><table><tr><th>Framework</th><th>Requirement</th><th>Status</th><th>Detail</th></tr>${f.map(x=>`<tr><td>${esc(x.framework)} ${esc(x.req_id)}</td><td>${esc(x.title)}</td><td>${st(x.status)}</td><td class="mono">${esc(x.detail)}</td></tr>`).join('')}</table></div>`},
+async aud(){const a=await api(`/workflows/${W}/audit`);return `<h2>Audit trail</h2><p class="sub">Question → agent task → evidence → calculation → approval, in order.</p><div class="card"><table>${a.map(x=>`<tr><td class="mono">${x.ts}</td><td>${esc(x.actor)}</td><td>${esc(x.action)}</td><td class="mono">${esc(x.detail)}</td></tr>`).join('')}</table></div>`},
+async agents(){const a=await api('/agents');return `<h2>Agent registry</h2><p class="sub">${a.length} agents with declared I/O schemas and tools.</p>${a.map(x=>`<div class="card"><b>${x.name}</b><div>${esc(x.description)}</div><div class="mono">in: ${esc(JSON.stringify(x.inputs))}<br>out: ${esc(JSON.stringify(x.outputs))}<br>tools: ${esc(x.tools.join(', '))}</div></div>`).join('')}`}};
+async function start(){const fq=$('#fq').files[0],fe=[...$('#fe').files];if(!fq&&!fe.length){$('#msg').textContent='Choose at least one file.';return}
+ const up=async(files,role)=>{if(!files.length)return[];const fd=new FormData();files.forEach(f=>fd.append('files',f));fd.append('role',role);return (await api('/documents',{method:'POST',body:fd})).map(d=>d.id)};
+ const q=await up(fq?[fq]:[],'questionnaire'),e=await up(fe,'evidence'),ch=$('#ch').value.split(':'),fw=[$('#fbrsr').checked&&'BRSR',$('#fgri').checked&&'GRI'].filter(Boolean);
+ const r=await api('/workflows',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#co').value||'ESG workflow',company:$('#co').value,period:$('#pe').value,questionnaire_id:q[0]||null,doc_ids:e,frameworks:fw,
+ material_topics:$('#mt').value.split(',').map(s=>s.trim()).filter(Boolean),web:$('#web').checked,urls:$('#urls').value.split(',').map(s=>s.trim()).filter(Boolean),inject_failure:ch[0]?{agent:ch[0],times:+ch[1]}:null})});W=r.id;V='wf';render()}
+const resume=()=>api(`/workflows/${W}/resume`,{method:'POST'}).then(render);
+const rev=(id,d)=>api(`/workflows/${W}/approvals`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target_type:'answer',target_id:id,decision:d})}).then(render);
+const resolveC=(id,i)=>{const n=$('#n'+id).value;if(!n.trim()){$('#n'+id).focus();return}api(`/workflows/${W}/approvals`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target_type:'conflict',target_id:id,decision:'resolve',chosen_value_index:i,note:n,reviewer:'reviewer'})}).then(render)};
+clearInterval(timer);timer=setInterval(()=>{if(W&&['wf','ans','con'].includes(V)&&!document.activeElement.matches('input,textarea'))render()},2000);render();
+</script></body></html>

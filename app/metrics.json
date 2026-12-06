@@ -1,0 +1,251 @@
+[
+ {
+  "id": "energy_electricity",
+  "name": "Electricity consumption",
+  "category": "E",
+  "topic": "energy",
+  "dim": "energy",
+  "description": "total purchased grid electricity consumed energy use kWh",
+  "aliases": [
+   "electricity consumption",
+   "purchased electricity",
+   "electricity purchased",
+   "grid electricity",
+   "electricity consumed",
+   "electricity use",
+   "electricity usage",
+   "electricity"
+  ]
+ },
+ {
+  "id": "energy_renewable_electricity",
+  "name": "Renewable electricity",
+  "category": "E",
+  "topic": "energy",
+  "dim": "energy",
+  "description": "renewable energy consumed solar wind electricity",
+  "aliases": [
+   "renewable electricity",
+   "renewable energy consumption",
+   "renewable energy consumed",
+   "solar electricity"
+  ]
+ },
+ {
+  "id": "energy_nonrenewable_electricity",
+  "name": "Non-renewable electricity",
+  "category": "E",
+  "topic": "energy",
+  "dim": "energy",
+  "description": "electricity from non-renewable grid sources consumed",
+  "aliases": [
+   "non-renewable electricity",
+   "non renewable electricity"
+  ]
+ },
+ {
+  "id": "fuel_diesel",
+  "name": "Diesel consumption",
+  "category": "E",
+  "topic": "energy",
+  "dim": "liquid_fuel",
+  "description": "diesel fuel burned used consumed litres generators vehicles",
+  "aliases": [
+   "diesel consumption",
+   "diesel consumed",
+   "diesel used",
+   "diesel"
+  ]
+ },
+ {
+  "id": "fuel_natural_gas",
+  "name": "Natural gas consumption",
+  "category": "E",
+  "topic": "energy",
+  "dim": "gas",
+  "description": "natural gas fuel consumed cubic metres",
+  "aliases": [
+   "natural gas consumption",
+   "natural gas consumed",
+   "natural gas"
+  ]
+ },
+ {
+  "id": "water_withdrawal",
+  "name": "Water withdrawal",
+  "category": "E",
+  "topic": "water",
+  "dim": "water",
+  "description": "total water withdrawn drawn from all sources kilolitres",
+  "aliases": [
+   "water withdrawal",
+   "water withdrawn",
+   "total water withdrawal",
+   "water drawn"
+  ]
+ },
+ {
+  "id": "water_consumption",
+  "name": "Water consumption",
+  "category": "E",
+  "topic": "water",
+  "dim": "water",
+  "description": "total water consumed kilolitres",
+  "aliases": [
+   "water consumption",
+   "water consumed",
+   "total water consumption"
+  ]
+ },
+ {
+  "id": "waste_total",
+  "name": "Total waste generated",
+  "category": "E",
+  "topic": "waste",
+  "dim": "waste",
+  "description": "total waste generated tonnes all waste",
+  "aliases": [
+   "total waste generated",
+   "total waste",
+   "waste generated (total)"
+  ]
+ },
+ {
+  "id": "waste_hazardous",
+  "name": "Hazardous waste generated",
+  "category": "E",
+  "topic": "waste",
+  "dim": "waste",
+  "description": "hazardous waste generated tonnes",
+  "aliases": [
+   "hazardous waste generated",
+   "hazardous waste"
+  ]
+ },
+ {
+  "id": "scope1_reported",
+  "name": "Scope 1 GHG emissions",
+  "category": "E",
+  "topic": "emissions",
+  "dim": "co2e",
+  "description": "scope 1 direct greenhouse gas emissions tonnes CO2e fuel combustion",
+  "aliases": [
+   "scope 1 emissions",
+   "scope 1 ghg emissions",
+   "scope 1 greenhouse gas emissions",
+   "direct ghg emissions",
+   "scope 1"
+  ]
+ },
+ {
+  "id": "scope2_reported",
+  "name": "Scope 2 GHG emissions",
+  "category": "E",
+  "topic": "emissions",
+  "dim": "co2e",
+  "description": "scope 2 indirect greenhouse gas emissions purchased electricity location-based market-based tonnes CO2e",
+  "aliases": [
+   "scope 2 emissions",
+   "scope 2 ghg emissions",
+   "scope 2 greenhouse gas emissions",
+   "indirect ghg emissions",
+   "scope 2"
+  ]
+ },
+ {
+  "id": "scope3_reported",
+  "name": "Scope 3 GHG emissions",
+  "category": "E",
+  "topic": "emissions",
+  "dim": "co2e",
+  "description": "scope 3 value chain indirect greenhouse gas emissions tonnes CO2e",
+  "aliases": [
+   "scope 3 emissions",
+   "scope 3 ghg emissions",
+   "scope 3"
+  ]
+ },
+ {
+  "id": "employees_total",
+  "name": "Total employees",
+  "category": "S",
+  "topic": "workforce",
+  "dim": "count",
+  "description": "total number of employees headcount workforce",
+  "aliases": [
+   "total employees",
+   "number of employees",
+   "total headcount",
+   "headcount",
+   "total workforce"
+  ]
+ },
+ {
+  "id": "employees_female",
+  "name": "Female employees",
+  "category": "S",
+  "topic": "diversity",
+  "dim": "count",
+  "description": "number of female women employees gender diversity",
+  "aliases": [
+   "female employees",
+   "women employees",
+   "number of women",
+   "women in workforce",
+   "female headcount"
+  ]
+ },
+ {
+  "id": "ltifr",
+  "name": "Lost time injury frequency rate",
+  "category": "S",
+  "topic": "safety",
+  "dim": "ratio",
+  "description": "lost time injury frequency rate LTIFR workplace safety incidents per million hours",
+  "aliases": [
+   "lost time injury frequency rate",
+   "ltifr",
+   "lost-time injury frequency rate"
+  ]
+ },
+ {
+  "id": "fatalities",
+  "name": "Work-related fatalities",
+  "category": "S",
+  "topic": "safety",
+  "dim": "count",
+  "description": "number of work related fatalities deaths safety",
+  "aliases": [
+   "work-related fatalities",
+   "fatalities",
+   "workplace deaths"
+  ]
+ },
+ {
+  "id": "board_independent_pct",
+  "name": "Independent directors share",
+  "category": "G",
+  "topic": "governance",
+  "dim": "percent",
+  "description": "percentage of independent directors on the board governance",
+  "aliases": [
+   "independent directors",
+   "independent board members",
+   "board independence"
+  ]
+ },
+ {
+  "id": "revenue",
+  "name": "Revenue",
+  "category": "G",
+  "topic": "financial",
+  "dim": "money",
+  "description": "total revenue from operations turnover INR crore financial",
+  "aliases": [
+   "revenue from operations",
+   "total revenue",
+   "turnover",
+   "revenue"
+  ]
+ }
+]
