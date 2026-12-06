@@ -1,0 +1,151 @@
+{
+ "scores": {
+  "dataset": "eval\\sample\\real_evidence",
+  "wall_time_s": 10.41,
+  "extraction_accuracy": 0.87,
+  "autofill_accuracy": 1.0,
+  "evidence_coverage": 1.0,
+  "validation_pass_rate": 0.9756,
+  "facts_found": "20/23",
+  "answers_correct": "13/13"
+ },
+ "detail": {
+  "Q1": {
+   "expected": {
+    "status": "calculated",
+    "value": 221862517.75
+   },
+   "got": {
+    "status": "calculated",
+    "value": 221862517.749
+   },
+   "pass": true
+  },
+  "Q2": {
+   "expected": {
+    "status": "missing_disclosure"
+   },
+   "got": {
+    "status": "missing_disclosure",
+    "value": null
+   },
+   "pass": true
+  },
+  "Q3": {
+   "expected": {
+    "status": "answered",
+    "value": 7150
+   },
+   "got": {
+    "status": "answered",
+    "value": 7150.0
+   },
+   "pass": true
+  },
+  "Q4": {
+   "expected": {
+    "status": "answered",
+    "value": 55881
+   },
+   "got": {
+    "status": "answered",
+    "value": 55881.0
+   },
+   "pass": true
+  },
+  "Q5": {
+   "expected": {
+    "status": "answered",
+    "value": 340687
+   },
+   "got": {
+    "status": "answered",
+    "value": 340687.0
+   },
+   "pass": true
+  },
+  "Q6": {
+   "expected": {
+    "status": "answered",
+    "value": 129212
+   },
+   "got": {
+    "status": "answered",
+    "value": 129212.0
+   },
+   "pass": true
+  },
+  "Q7": {
+   "expected": {
+    "status": "conflict"
+   },
+   "got": {
+    "status": "conflict",
+    "value": null
+   },
+   "pass": true
+  },
+  "Q8": {
+   "expected": {
+    "status": "missing_disclosure"
+   },
+   "got": {
+    "status": "missing_disclosure",
+    "value": null
+   },
+   "pass": true
+  },
+  "Q9": {
+   "expected": {
+    "status": "qualitative_review"
+   },
+   "got": {
+    "status": "qualitative_review",
+    "value": null
+   },
+   "pass": true
+  },
+  "Q10": {
+   "expected": {
+    "status": "answered",
+    "value": 0.127
+   },
+   "got": {
+    "status": "answered",
+    "value": 0.127
+   },
+   "pass": true
+  },
+  "Q11": {
+   "expected": {
+    "status": "answered",
+    "value": 2261619
+   },
+   "got": {
+    "status": "answered",
+    "value": 2261619.0
+   },
+   "pass": true
+  },
+  "Q12": {
+   "expected": {
+    "status": "missing_disclosure"
+   },
+   "got": {
+    "status": "missing_disclosure",
+    "value": null
+   },
+   "pass": true
+  },
+  "Q13": {
+   "expected": {
+    "status": "missing_disclosure"
+   },
+   "got": {
+    "status": "missing_disclosure",
+    "value": null
+   },
+   "pass": true
+  }
+ }
+}

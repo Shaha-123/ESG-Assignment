@@ -4,7 +4,7 @@ import re
 DIMS = {
     "energy": ("kWh", {"kwh": 1, "mwh": 1e3, "gwh": 1e6, "gj": 277.7778, "mj": 0.2777778, "tj": 277777.8}),
     "co2e": ("tCO2e", {"tco2e": 1, "tco2": 1, "tco2eq": 1, "tonnesco2e": 1, "tonnesofco2e": 1, "tonnesco2": 1,
-                       "tonnesofco2": 1, "tonneco2e": 1, "metrictonnesofco2equivalent": 1, "metrictonnesco2equivalent": 1, "tonnesofco2equivalent": 1, "tco2equivalent": 1, "metrictonnesofco2e": 1, "tonnesco2eq": 1, "tonnesofco2eq": 1,
+                       "tonnesofco2": 1, "tonneco2e": 1, "metrictonnesofco2equivalent": 1, "metrictonnesco2equivalent": 1, "tonnesofco2equivalent": 1, "tco2equivalent": 1, "metrictonnesofco2e": 1, "metrictonnesofco": 1, "metrictonnesco": 1, "tonnesco2eq": 1, "tonnesofco2eq": 1,
                        "kgco2e": 1e-3, "kgco2": 1e-3, "ktco2e": 1e3, "ktco2": 1e3}),
     "water": ("kL", {"kl": 1, "m3": 1, "cubicmeters": 1, "cubicmetres": 1, "kilolitres": 1, "kilolitre": 1,
                      "kiloliters": 1, "megalitres": 1e3, "megaliters": 1e3, "l": 1e-3, "litres": 1e-3, "liters": 1e-3}),

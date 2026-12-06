@@ -99,3 +99,27 @@ def test_real_brsr_layout_lines():
     assert got[("scope1_reported", "FY2024")] == 7150 and ("scope1_reported", "FY2023") in got
     assert got[("ltifr", "FY2024")] == 0.127
     assert not any(k[0] == "fuel_diesel" for k in got)          # footnote text was not mistaken for data
+
+
+def test_infosys_pdf_layout_regressions():
+    """Lines taken verbatim from the pdfplumber output of the Infosys FY2023-24 BRSR (diagnose.py)."""
+    from app.extract import lines_to_chunks
+    L = ["Parameter Unit Fiscal 2024 Fiscal 2023",
+         "Total Scope 1 emissions (Break-up of the Metric tonnes of CO GHG into CO, CH4, NO, HFCs, PFCs, SF, 2 7,150 8,593",
+         "Safety incident / number Category Fiscal 2024 (1) Fiscal 2023 (1)", "Employees(2) 0.127 0.376",
+         "Lost Time Injury Frequency Rate (LTIFR) (per one million-", "person hours worked) Workers(3) NA NA",
+         "a. Employees and workers (including differently-abled)",
+         "S. No. Particulars Total (A) Male Female", "No. (B) % (B / A) No. (C) % (C / A)",
+         "3 Total employees (D + E) 3,40,687 2,11,475 62.1 1,29,212 37.9",
+         "b. Differently-abled employees and workers(3)", "3 Total employees (D + E) 1,130 826 73.1 304 26.9",
+         "Other hazardous waste. Please specify, if any. (G) 98.68 (1) 57.47",
+         "Other non-hazardous waste generated (H). Please specify, if any. 10,277.39 (2) 8,956.44",
+         "(ii) Turnover (In ` crore)(1) 1,24,014 *"]
+    got = {}
+    for c in lines_to_chunks(L, doc_year="FY2024"):
+        for f in facts_from_chunk(c["text"], c["meta"], c["ref"], "FY2024"): got.setdefault((f["metric_id"], f["year"]), []).append(f["canonical_value"])
+    assert got[("scope1_reported", "FY2024")] == [7150] and got[("scope1_reported", "FY2023")] == [8593]
+    assert got[("ltifr", "FY2024")] == [0.127]
+    assert got[("employees_total", "FY2024")] == [340687]          # differently-abled table (1,130) excluded
+    assert got[("employees_female", "FY2024")] == [129212]
+    assert not any(k[0] in ("waste_hazardous", "revenue") for k in got)

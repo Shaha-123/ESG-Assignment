@@ -8,13 +8,16 @@ METRICS = {m["id"]: m for m in TAX}
 
 def _alias_re(a):
     p = re.escape(a).replace(r"\ ", r"\s+").replace(r"\-", r"[-\s]?")
-    return re.compile(r"(?<![A-Za-z])" + p + r"(?![A-Za-z])", re.I)
+    return re.compile(r"(?<!non[- ])(?<!other )(?<![A-Za-z])" + p + r"(?![A-Za-z])", re.I)
 
 ALIASES = [(m["id"], a, _alias_re(a)) for m in TAX for a in m["aliases"]]
 NUM = re.compile(r"(?<![\w.,])-?\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|(?<![\w.,])-?\d+(?:\.\d+)?")
 YEAR = re.compile(r"\b(?:FY\s?|Fiscal\s+)?(20[123]\d)(?:\s?[-–/]\s?(\d{2,4}))?\b", re.I)
 FOOT = re.compile(r"\(\d{1,2}\)|\(\*+\)|(?<=\s)\*+(?=\s|$)")
 UNIT_CTX = re.compile(r"\(\s*in\s+([^)]{1,30})\)", re.I)
+SUBSET = re.compile(r"(?<!including )(?<!inclusive of )differently[- ]abled|persons with disabilit", re.I)
+GENDER = re.compile(r"\bmale\b.*\bfemale\b", re.I)
+STARRED = re.compile(r"[\d)]\s*\*\s*$")
 SECTION = re.compile(r"^\s*from\s+(non[- ]?renewable|renewable)\s+sources", re.I)
 FAC = re.compile(r"\b((?:[A-Z][\w&.-]*\s+){0,2}[A-Z][\w&.-]*\s+(?:[Pp]lant|[Ff]acility|[Ff]actory|[Ss]ite|[Oo]ffice|[Mm]ill|[Ww]arehouse|[Cc]ampus))\b")
 ESTIMATED = re.compile(r"\b(estimated|estimate|approx\w*|projected|assumed)\b", re.I)
@@ -90,6 +93,8 @@ def facts_from_chunk(text, meta, ref, default_year=None):
         return [_fact(mid, st["value"], factor, tok, year, st.get("facility"), text, ref, True, chunk_meta=meta)]
     if re.match(r"^\s*(\(\d{1,2}\)|\*|note\b)", text, re.I):      # footnotes are not data
         return []
+    if meta.get("subset") or STARRED.search(text):                 # sub-population tables / footnoted values are not company totals
+        return []
     hit = best_alias(text)
     if not hit:
         return []
@@ -102,6 +107,8 @@ def facts_from_chunk(text, meta, ref, default_year=None):
         return []                                                   # intensities / ratios are not totals
     line_years = years_in(text)
     rest = FOOT.sub(" ", mask_years(text[mt.end():]))[:260]
+    if dim == "co2e" and re.search(r"of\s+CO\b(?!2)", rest):          # PDF split 'CO2' into 'CO ... 2'
+        rest = re.sub(r"(?<=\s)2(?=\s+\d)", " ", rest)
     first = NUM.search(rest)
     before = unit_in_text(rest[:first.start()], dim) if first else (None, None)
     pairs = []
@@ -125,7 +132,12 @@ def facts_from_chunk(text, meta, ref, default_year=None):
         ambiguous = len(pairs) >= 2; pairs = pairs[:1]
         years = [hy[0] if hy else (line_years[0] if line_years else meta.get("ctx_year") or default_year)]
     fac = facility_in(text) or meta.get("facility")
-    return [_fact(mid, v, f, t, y, fac, text, ref, False, ambiguous, meta) for (v, f, t), y in zip(pairs, years)]
+    out = [_fact(mid, v, f, t, y, fac, text, ref, False, ambiguous, meta) for (v, f, t), y in zip(pairs, years)]
+    if mid == "employees_total":     # BRSR row (the arithmetic below is the check, no header needed): Total | Male no, % | Female no, %  (checked arithmetically)
+        n = [float(x.replace(",", "")) for x in NUM.findall(rest)]
+        if len(n) >= 5 and n[0] and abs(n[1] / n[0] * 100 - n[2]) < .6 and abs(n[3] / n[0] * 100 - n[4]) < .6 and abs(n[1] + n[3] - n[0]) < 1:
+            out.append(_fact("employees_female", n[3], 1.0, "", years[0], fac, text, ref, False, True, meta))
+    return out
 
 def parse_unit_before(seg, dim):
     m = NUM.search(mask_years(seg))
@@ -135,6 +147,7 @@ def parse_unit_before(seg, dim):
 def lines_to_chunks(lines, page=None, prefix="", doc_year=None):
     chunks, ctx_year, hdr, hdr_ttl = [], doc_year, [], 0
     unit_ctx, unit_ttl, sect, sect_ttl = None, 0, None, 0
+    sub_ttl, gen_ttl = 0, 0
     for i, ln in enumerate(lines, 1):
         t = re.sub(r"\s+", " ", ln).strip()
         if len(t) < 3: continue
@@ -145,11 +158,14 @@ def lines_to_chunks(lines, page=None, prefix="", doc_year=None):
             ctx_year = ys[0]
         mu = UNIT_CTX.search(t)
         if mu: unit_ctx, unit_ttl = mu.group(1), 25
+        if SUBSET.search(t): sub_ttl = 10
+        if GENDER.search(t): gen_ttl = 15
         ms = SECTION.match(t)
         if ms: sect, sect_ttl = ("nonrenewable" if "non" in ms.group(1).lower() else "renewable"), 14
         meta = {"page": page, "ctx_year": ctx_year, "header_years": hdr if hdr_ttl > 0 else [],
-                "header_unit": unit_ctx if unit_ttl > 0 else None, "section": sect if sect_ttl > 0 else None}
-        hdr_ttl -= 1; unit_ttl -= 1; sect_ttl -= 1
+                "header_unit": unit_ctx if unit_ttl > 0 else None, "section": sect if sect_ttl > 0 else None,
+                "subset": sub_ttl > 0, "gender_header": gen_ttl > 0}
+        hdr_ttl -= 1; unit_ttl -= 1; sect_ttl -= 1; sub_ttl -= 1; gen_ttl -= 1
         chunks.append({"ref": f"{prefix}L{i}" if page is None else f"p{page}:L{i}", "text": t, "meta": meta})
     _join_wrapped(chunks)
     return chunks
@@ -169,7 +185,10 @@ def _join_wrapped(chunks):
             if not cont: break
             parts.append(nxt); acc += " " + nxt; j += 1
             if _has_num(nxt): break
-        if parts and _has_num(" ".join(parts)): c["text"] = acc
+        if parts and _has_num(" ".join(parts)): c["text"] = acc; continue
+        prev = chunks[i - 1]["text"] if i else ""
+        if re.match(r"^[A-Za-z]+(?:\(\d\))?\s+-?[\d.,]+\s+-?[\d.,]+$", prev) and not best_alias(prev):
+            c["text"] = c["text"] + " " + prev                      # label printed below its numbers
 
 def load_pdf(path, doc_year=None):
     pages, warn = [], []
