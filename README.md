@@ -66,20 +66,33 @@ Docker: `docker compose up --build`. Cloud: `render.yaml` is included (any Docke
 ## Tests and accuracy
 
 ```bash
-pytest -q                       # 7 tests: units, extraction, layout detection, full workflow, conflict resolution API, retry, resume
+pytest -q                       # 9 tests: units, extraction, real-PDF layouts, layout detection, full workflow, conflict resolution API, retry, resume
 python eval/run_eval.py [dir]   # accuracy on any dir holding evidence files + questionnaire + ground_truth.json
 ```
 
-Scores on the bundled **synthetic stress set** (`eval/make_sample_data.py`; merged cells, hidden sheet, MWh/kWh mismatch, duplicate sentences, injected conflicts):
+### Accuracy on a real report
 
-| Metric | Score |
-|---|---|
-| Extraction accuracy | 13/13 facts (1.00) |
-| Auto-fill accuracy | 13/13 answers incl. expected conflicts/missing (1.00) |
-| Evidence coverage | 1.00 of filled answers |
-| Validation pass rate | 0.96 (the failures are the two answers deliberately held back by open conflicts) |
+Evaluated on the **Infosys Integrated Annual Report 2023-24 (BRSR section)** against a hand-labelled answer key
+(`eval/real_template/ground_truth.json`: 23 facts and 13 questions, written from the PDF text, not from platform output).
+Run it yourself: `python eval/run_eval.py eval/sample/real_evidence`.
 
-> ⚠️ These are regression scores on data written by the same authors as the extractor. They prove the pipeline works, **not** that it generalises. **Before submitting, add 2-3 real public reports (e.g. a BRSR PDF + a sustainability-report Excel annex), hand-label ~30 facts and ~30 questions in a `ground_truth.json` of the same shape, run `eval/run_eval.py`, and report those numbers.**
+| Metric | First run (extractor had not seen this report) | After layout fixes |
+|---|---|---|
+| Extraction accuracy | 0.48 (11/23 facts) | 0.87 (20/23) |
+| Auto-fill accuracy | 0.46 (6/13 answers) | 1.00 (13/13) |
+| Evidence coverage | 1.00 | 1.00 |
+| Validation pass rate | 0.88 | 0.98 |
+
+The first column is an independent test. The fixes (table rows split across lines, the stray "2" of CO2, footnoted values,
+sub-population tables, gender columns) were then written from this same document, so the second column is a **tuned result, not an
+independent one**. A second company's report is the right independent test.
+
+Known misses on this report: total waste (the row is labelled only "Total (A+B+...)") and the FY2023 headcount (a column-position issue).
+
+### Regression test on synthetic data
+
+`python eval/make_sample_data.py` builds a stress corpus (merged cells, hidden sheet, MWh/kWh mismatch, duplicate sentences,
+injected conflicts). It scores 13/13 on facts and answers and is used only to catch regressions. It does not show that the system generalises.
 
 ## Known limits (be upfront about these)
 - **Emission factors are placeholders** (`verified:false`; every calculation shows a warning). Replace with CEA / DEFRA / IPCC values and set `verified:true`.
