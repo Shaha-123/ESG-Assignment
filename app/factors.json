@@ -1,12 +1,12 @@
 {
- "version": "2026.1-PLACEHOLDER",
- "note": "Values below are PLACEHOLDERS flagged verified=false. Replace with the factor set your framework requires (e.g. India CEA CO2 Baseline Database for grid electricity, DEFRA/IPCC for fuels) and set verified=true. Every calculation surfaces this flag.",
+ "version": "2026.12-partial",
+ "note": "Grid factor verified against the CEA CO2 Baseline Database v22.0 (FY2025-26). Fuel factors are still defaults (verified=false) pending a check against the DESNZ 2026 'Fuels' sheet; the dashboard keeps showing an UNVERIFIED warning for them.",
  "factors": [
   {"id":"EF_DIESEL","metric":"fuel_diesel","scope":"1","value":2.68,"unit":"kgCO2e/L","per":"L",
-   "source":"IPCC 2006 default CO2 factor x typical NCV (approx., CO2-only)","year":2006,"verified":false},
+   "source":"Default placeholder (IPCC-style approximation). To verify: DESNZ 2026 conversion factors, Fuels sheet, Diesel (average biofuel blend), litres","year":2006,"verified":false},
   {"id":"EF_NATGAS","metric":"fuel_natural_gas","scope":"1","value":2.0,"unit":"kgCO2e/m3","per":"m3",
-   "source":"Approximate natural-gas factor (placeholder; use DEFRA/IPCC)","year":2023,"verified":false},
-  {"id":"EF_GRID_IN","metric":"energy_electricity","scope":"2","value":0.71,"unit":"kgCO2e/kWh","per":"kWh",
-   "source":"Placeholder for India grid average; replace with latest CEA CO2 Baseline Database","year":2023,"verified":false}
+   "source":"Default placeholder. To verify: DESNZ 2026 conversion factors, Fuels sheet, Natural gas (100% mineral blend), cubic metres","year":2023,"verified":false},
+  {"id":"EF_GRID_IN","metric":"energy_electricity","scope":"2","value":0.675,"unit":"kgCO2e/kWh","per":"kWh",
+   "source":"CEA CO2 Baseline Database v22.0 (Aug 2026), all-India weighted average emission factor, FY2025-26 (0.675 tCO2/MWh). Note: reported data in the demo is FY2023-24","year":2026,"verified":true}
  ]
 }
